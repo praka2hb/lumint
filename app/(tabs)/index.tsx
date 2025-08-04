@@ -1,75 +1,155 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { ScrollView, StyleSheet, TouchableOpacity, View } from 'react-native';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
+import Logo from '@/components/Logo';
 import { ThemedText } from '@/components/ThemedText';
 import { ThemedView } from '@/components/ThemedView';
+import { IconSymbol } from '@/components/ui/IconSymbol';
+import { Colors } from '@/constants/Colors';
+import { useColorScheme } from '@/hooks/useColorScheme';
 
-export default function HomeScreen() {
+export default function FeedScreen() {
+  const colorScheme = useColorScheme();
+  const colors = Colors[colorScheme ?? 'light'];
+
+  const FeedCard = ({ creator, content, likes, comments }: any) => (
+    <ThemedView style={[styles.feedCard, { backgroundColor: colors.cardBackground, borderColor: colors.border }]}>
+      <View style={styles.cardHeader}>
+        <View style={styles.creatorInfo}>
+          <View style={[styles.avatar, { backgroundColor: colors.icon }]} />
+          <View>
+            <ThemedText type="defaultSemiBold">{creator}</ThemedText>
+            <ThemedText style={[styles.timestamp, { color: colors.icon }]}>2h ago</ThemedText>
+          </View>
+        </View>
+        <TouchableOpacity>
+          <IconSymbol name="ellipsis" size={20} color={colors.icon} />
+        </TouchableOpacity>
+      </View>
+      
+      <ThemedText style={styles.content}>{content}</ThemedText>
+      
+      <View style={[styles.mediaPlaceholder, { backgroundColor: colors.border }]}>
+        <IconSymbol name="photo" size={40} color={colors.icon} />
+      </View>
+      
+      <View style={styles.cardActions}>
+        <TouchableOpacity style={styles.actionButton}>
+          <IconSymbol name="heart" size={20} color={colors.icon} />
+          <ThemedText style={[styles.actionText, { color: colors.icon }]}>{likes}</ThemedText>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.actionButton}>
+          <IconSymbol name="message" size={20} color={colors.icon} />
+          <ThemedText style={[styles.actionText, { color: colors.icon }]}>{comments}</ThemedText>
+        </TouchableOpacity>
+        <TouchableOpacity style={styles.actionButton}>
+          <IconSymbol name="square.and.arrow.up" size={20} color={colors.icon} />
+        </TouchableOpacity>
+      </View>
+    </ThemedView>
+  );
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
+    <SafeAreaView style={[styles.container, { backgroundColor: colors.background }]}>
+      <View style={[styles.header, { borderBottomColor: colors.border }]}>
+        <Logo width={32} height={32} color={colors.tint} />
+        <TouchableOpacity>
+          <IconSymbol name="plus.circle" size={28} color={colors.tint} />
+        </TouchableOpacity>
+      </View>
+      
+      <ScrollView style={styles.scrollContainer} showsVerticalScrollIndicator={false}>
+        <FeedCard 
+          creator="@alexcreator" 
+          content="Just finished my latest digital art piece! What do you think about this new style I'm experimenting with?"
+          likes="1.2k"
+          comments="89"
         />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+        <FeedCard 
+          creator="@musicmaker" 
+          content="Behind the scenes of my new track. The creative process has been incredible!"
+          likes="856"
+          comments="124"
+        />
+        <FeedCard 
+          creator="@designguru" 
+          content="Quick tip: Always consider the user's journey when designing interfaces. Small details make big differences!"
+          likes="2.1k"
+          comments="203"
+        />
+        <FeedCard 
+          creator="@techvlogger" 
+          content="Just unboxed the latest camera gear. Can't wait to test it out for my upcoming travel series!"
+          likes="945"
+          comments="67"
+        />
+      </ScrollView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  titleContainer: {
+  container: {
+    flex: 1,
+  },
+  header: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    paddingHorizontal: 20,
+    paddingVertical: 16,
+    borderBottomWidth: 1,
+  },
+  scrollContainer: {
+    flex: 1,
+    paddingHorizontal: 16,
+  },
+  feedCard: {
+    marginTop: 16,
+    padding: 16,
+    borderRadius: 12,
+    borderWidth: 1,
+  },
+  cardHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  creatorInfo: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 8,
+    gap: 12,
   },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
+  avatar: {
+    width: 40,
+    height: 40,
+    borderRadius: 20,
   },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
+  timestamp: {
+    fontSize: 12,
+  },
+  content: {
+    marginBottom: 12,
+    lineHeight: 20,
+  },
+  mediaPlaceholder: {
+    height: 200,
+    borderRadius: 8,
+    justifyContent: 'center',
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+  cardActions: {
+    flexDirection: 'row',
+    gap: 20,
+  },
+  actionButton: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+  },
+  actionText: {
+    fontSize: 14,
   },
 });

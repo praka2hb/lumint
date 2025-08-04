@@ -1,26 +1,34 @@
 /**
- * Below are the colors that are used in the app. The colors are defined in the light and dark mode.
- * There are many other ways to style your app. For example, [Nativewind](https://www.nativewind.dev/), [Tamagui](https://tamagui.dev/), [unistyles](https://reactnativeunistyles.vercel.app), etc.
+ * Creator Platform Colors - Using Zinc and White color scheme
+ * Focused on clean, modern design for optimal user experience
  */
 
-const tintColorLight = '#0a7ea4';
-const tintColorDark = '#fff';
+const tintColorLight = '#18181b'; // Zinc-900
+const tintColorDark = '#ffffff'; // White
 
 export const Colors = {
   light: {
-    text: '#11181C',
-    background: '#fff',
+    text: '#18181b', // Zinc-900
+    background: '#ffffff', // White
     tint: tintColorLight,
-    icon: '#687076',
-    tabIconDefault: '#687076',
+    icon: '#71717a', // Zinc-500
+    tabIconDefault: '#a1a1aa', // Zinc-400
     tabIconSelected: tintColorLight,
+    // Additional creator platform colors
+    cardBackground: '#fafafa', // Zinc-50
+    border: '#e4e4e7', // Zinc-200
+    accent: '#6366f1', // Indigo-500 for live indicators
   },
   dark: {
-    text: '#ECEDEE',
-    background: '#151718',
+    text: '#fafafa', // Zinc-50
+    background: '#09090b', // Zinc-950
     tint: tintColorDark,
-    icon: '#9BA1A6',
-    tabIconDefault: '#9BA1A6',
+    icon: '#71717a', // Zinc-500
+    tabIconDefault: '#52525b', // Zinc-600
     tabIconSelected: tintColorDark,
+    // Additional creator platform colors
+    cardBackground: '#18181b', // Zinc-900
+    border: '#27272a', // Zinc-800
+    accent: '#6366f1', // Indigo-500 for live indicators
   },
 };

@@ -1,7 +1,7 @@
 // Fallback for using MaterialIcons on Android and web.
 
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { SymbolWeight, SymbolViewProps } from 'expo-symbols';
+import { SymbolViewProps, SymbolWeight } from 'expo-symbols';
 import { ComponentProps } from 'react';
 import { OpaqueColorValue, type StyleProp, type TextStyle } from 'react-native';
 
@@ -18,6 +18,33 @@ const MAPPING = {
   'paperplane.fill': 'send',
   'chevron.left.forwardslash.chevron.right': 'code',
   'chevron.right': 'chevron-right',
+  'wallet.pass': 'account-balance-wallet',
+  'person.fill': 'person',
+  'gearshape': 'settings',
+  'gearshape.fill': 'settings',
+  'exclamationmark.triangle': 'warning',
+  'dollarsign.circle': 'attach-money',
+  'chart.line.uptrend.xyaxis': 'show-chart',
+  'clock': 'access-time',
+  'play.circle': 'play-circle-filled',
+  'dot.radiowaves.left.and.right': 'wifi',
+  'square.and.pencil': 'edit',
+  'person.2': 'group',
+  'plus.circle.fill': 'add-circle',
+  'video.circle.fill': 'videocam',
+  'chart.bar.fill': 'bar-chart',
+  'square.and.arrow.up.fill': 'share',
+  // Additional mappings for missing icons
+  'square.grid.2x2': 'grid-view',
+  'person.circle': 'account-circle',
+  'ellipsis': 'more-horiz',
+  'photo': 'photo',
+  'heart': 'favorite',
+  'message': 'message',
+  'square.and.arrow.up': 'share',
+  'plus.circle': 'add-circle-outline',
+  'video': 'videocam',
+  'eye': 'remove-red-eye',
 } as IconMapping;
 
 /**
